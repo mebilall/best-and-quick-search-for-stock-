@@ -1,0 +1,12 @@
+{
+  "name": "image-batch",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bash scripts/build.sh",
+    "validate": "node scripts/validate-artifact.mjs",
+    "dev": "node --use-env-proxy dev.mjs",
+    "start": "node dev.mjs",
+    "test": "node scripts/test.mjs"
+  }
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image Batch · Adobe Stock</title><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/ui.css"><script src="/app.js" defer></script></head>
+<body>
+<header><div class="brand"><img src="/mark.svg" alt="">Image Batch</div>
+<button id="panel" class="outline" aria-expanded="true" aria-controls="sidebar"><i data-i="panel"></i><span>Hide search</span></button>
+<div class="spacer"></div><button class="outline" id="connect">Live search</button><button id="attach" title="Match licensed files by Adobe asset ID"><i data-i="folder"></i><span>Attach originals</span></button>
+<a class="source" href="https://stock.adobe.com/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff4941" stroke="none" d="M2 2h7L2 22zM15 2h7v20zM12 9l5 13h-4l-1.5-4H8z"/></svg>Adobe Stock<i data-i="external"></i></a>
+<button class="square" id="help" aria-label="Help"><i data-i="help"></i></button></header>
+<div class="layout">
+<aside id="sidebar">
+<div class="line"><h2>Image list</h2><button id="import" class="text"><i data-i="upload"></i>Import JSON</button></div>
+<div class="editor"><div class="codebar"><span><i data-i="braces"></i> JSON</span><button id="format" title="Format JSON" aria-label="Format JSON" class="square"><i data-i="indent"></i></button><button id="copy" aria-label="Copy JSON" title="Copy JSON" class="square"><i data-i="copy"></i></button></div>
+<div class="editorArea"><div id="numbers"></div><textarea id="query" aria-label="Image list JSON" wrap="off" spellcheck="false"></textarea></div></div>
+<div class="line under"><span id="terms"></span><button class="text" id="sample">Load example</button></div>
+<label id="backupLine"><input type="checkbox" id="backup" checked><span>When Adobe is unavailable, also search Openverse and Wikimedia Commons</span></label>
+<button class="primary" id="search"><i data-i="search"></i>Search images</button>
+<div class="line global"><h2><i data-i="sliders"></i>Global filters</h2><button class="text" id="reset">Reset</button></div>
+<div id="filters"></div>
+<button id="importPage" class="text"><i data-i="file"></i>Import Adobe results page</button>
+</aside>
+<main>
+<div class="head"><div class="heading"><h1>Search results</h1><span id="summary" aria-live="polite"></span></div>
+<div class="tools"><button id="quick" class="outline"><i data-i="sliders"></i><span>Filters</span></button><div class="modes"><button class="square" id="compact" aria-label="Compact grid" title="Compact grid" aria-pressed="true"><i data-i="grid"></i></button><button class="square" id="large" aria-label="Large grid" title="Large grid" aria-pressed="false"><i data-i="big"></i></button></div></div></div>
+<div id="notice" hidden></div><div id="active"></div><div id="results"></div>
+</main></div>
+<footer><button id="tray"><span id="stack"></span><strong id="count">0 selected</strong><i data-i="up"></i></button><button id="clear" class="text">Clear</button>
+<div class="spacer"></div><button id="exportInfo" class="text"><i data-i="spark"></i><span>Auto-clean on export</span></button>
+<button id="download" class="primary"><i data-i="download"></i><span>Download ZIP</span></button>
+</footer>
+<input hidden id="jsonInput" type="file" accept=".json,.txt,application/json"><input hidden id="folderInput" multiple type="file" accept="image/*,.eps,.ai,.svg,.psd,.zip,.pdf,.tiff,.heic">
+<input hidden id="htmlInput" type="file" accept=".html,.htm" multiple>
+<dialog><div class="line"><h2 id="dialogTitle"></h2><button id="x" class="square" aria-label="Close"><i data-i="x"></i></button></div><div id="content"></div><div id="actions"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
